@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+*.local
+
+# Local backend connection settings. The bearer token is read from
+# ~/.config/verdell/token at request time and must never be committed; these
+# entries exist so an override file cannot be added by accident.
+.env
+.env.*
+
+# Editor and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.swp
+
+# Logs
+*.log
+npm-debug.log*

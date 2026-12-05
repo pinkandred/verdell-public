@@ -1,0 +1,56 @@
+[project]
+name = "verdell"
+version = "0.1.0.dev0"
+description = "Verdell: an orchestrator that plans work, delegates it to coding agents and reviews the real deliverables"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+  # Runtime foundation. Pinned to the audited upstream release; the Verdell Hermes
+  # compatibility suite (tests/compat) is the gate for moving this pin.
+  # Upstream now stamps its package version as 0.0.0 in the repository, so the installed version cannot name the
+  # release. Audited release: v0.23.5, commit a428f5344f777ccafe389c79d5b09384abef1437 (see docs/HERMES_COMPATIBILITY.md).
+  "hermes-agent==0.0.0",
+  # Hermes treats the native Anthropic Messages SDK as an extra (H-002: without it
+  # the adapter refuses the route, or worse, falls back to the OpenAI wire). Required
+  # for both Claude Code (subscription token) and Anthropic API. Pin matches Hermes
+  # v0.23.5 optional extra `anthropic==0.125.0` (CVE-2026-34450, CVE-2026-34452).
+  "anthropic==0.125.0",
+  # Hermes's MCP client extra (Hermes pins these in its `mcp` extra). Without it Hermes MCP is a silent no-op.
+  "mcp==2.3.0",
+  "httpx2==2.15.1",
+  "fastapi>=0.115,<0.140",
+  # Crystallization reads Google Images result grids from pixels (verdell.creative.research_browser.find_tiles).
+  "numpy>=2,<3",
+  # Verdell writes Hermes's config.yaml (runtime/hermes_backend.py). PyYAML used to arrive through Hermes; v0.23.5
+  # unified its own YAML on ruamel and no longer installs it, so Verdell declares what it imports.
+  "pyyaml>=6.0.2,<7",
+  # Retrieval behind verdell.context uses Needle when it is installed. Needle is a private add-on and not included;
+  # without it Verdell ranks with a built-in keyword matcher.
+  "uvicorn>=0.32,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1"]
+
+[project.scripts]
+verdell = "verdell.cli:main"
+
+[build-system]
+requires = ["setuptools>=77,<84"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+verdell = ["py.typed", "crafts/*/handbook.md",
+           "crafts/godot_gameplay/playtest.gd", "grading/method.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+markers = [
+  "known_upstream_issue: sentinel for a documented Hermes issue (see docs/HERMES_COMPATIBILITY.md)",
+]

@@ -1,0 +1,55 @@
+/* Project materials: small, quiet, in the flow of the conversation. Colours come from the system around them
+   (LAB's tokens, with neutral fallbacks for the Collective). */
+.material-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 260px; min-height: 28px; padding: 2px 8px 2px 3px;
+  border: 1px solid var(--lab-rule, #c9c2b8); border-radius: 8px; background: var(--lab-paper, #fbf8f3); color: var(--lab-ink, #2a2a2a); font-size: 12px; vertical-align: middle; }
+.material-chip img { width: 30px; height: 30px; object-fit: cover; border-radius: 5px; flex: none; background: var(--lab-paper-deep, #eee); }
+.material-chip > svg { flex: none; margin-left: 5px; color: var(--lab-muted, #6b6b6b); }
+.material-chip a, .material-chip > span { color: inherit; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.material-chip a:hover { text-decoration: underline; }
+.material-chip[data-pending] { opacity: .65; }
+.material-chip .material-download { flex: none; color: var(--lab-muted, #6b6b6b); display: inline-flex; }
+.material-chip button { border: 0 !important; padding: 2px !important; display: inline-flex; flex: none; }
+.attach-tray { display: flex; flex-wrap: wrap; gap: 6px; max-width: 760px; margin: 0 auto 7px; }
+.lab-message .attach-tray, .message-materials { margin: 6px 0 0; justify-content: flex-end; }
+.lab-message[data-role=assistant] .attach-tray { justify-content: flex-start; }
+.attach-controls { position: relative; display: inline-flex; align-items: center; gap: 2px; }
+.material-picker { position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 20; width: min(360px, 86vw); max-height: 360px; overflow-y: auto;
+  background: var(--lab-paper, #fbf8f3); border: 1px solid var(--lab-line, #8a8378); border-radius: 12px; padding: 8px; box-shadow: 0 10px 30px #0002; }
+.material-picker ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.material-picker li button { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; border: 0 !important; padding: 5px 6px !important; border-radius: 7px; }
+.material-picker li img { width: 34px; height: 34px; object-fit: cover; border-radius: 5px; flex: none; }
+.material-picker li svg { flex: none; width: 34px; }
+.material-picker li span { display: flex; flex-direction: column; min-width: 0; }
+.material-picker li b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.material-picker li small, .material-empty { color: var(--lab-muted, #6b6b6b); font-size: 11px; }
+.material-search { display: flex; align-items: center; gap: 6px; border: 1px solid var(--lab-rule, #c9c2b8); border-radius: 8px; padding: 4px 8px; background: #fff8; }
+.material-search input { border: 0; outline: 0; background: none; flex: 1; min-width: 0; font-size: 12px; }
+.materials-panel .materials-lede { color: var(--lab-muted, #6b6b6b); margin: 0 0 12px; }
+.materials-filters { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 8px; }
+.materials-filters button { padding: 2px 10px !important; font-size: 11.5px; border-radius: 12px !important; }
+.materials-filters button[aria-pressed=true] { background: var(--lab-ink, #2a2a2a) !important; color: var(--lab-paper, #fff); }
+.materials-list { list-style: none; margin: 10px 0 0; padding: 0 !important; }
+.materials-list li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px dotted var(--lab-rule, #c9c2b8); }
+.materials-list li[data-state=superseded] { opacity: .6; }
+.materials-thumb { width: 44px; height: 44px; border-radius: 7px; background: var(--lab-paper-deep, #eee); display: grid; place-items: center; overflow: hidden; color: var(--lab-muted, #6b6b6b); }
+.materials-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.materials-meta { display: flex; flex-direction: column; min-width: 0; }
+.materials-meta b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.materials-meta small { color: var(--lab-muted, #6b6b6b); font-size: 11px; line-height: 1.4; }
+.materials-meta .materials-warn { color: var(--lab-fail, #a04a33); }
+.materials-actions { display: inline-flex; align-items: center; gap: 6px; }
+.materials-actions button { padding: 2px 9px !important; font-size: 11.5px; }
+.materials-actions a { color: var(--lab-muted, #6b6b6b); display: inline-flex; }
+.drop-hint { position: absolute; inset: 8px; border: 2px dashed var(--lab-accent, #2f6b64); border-radius: 14px; display: grid; place-items: center;
+  background: #ffffffaa; font: 400 22px var(--lab-serif, serif); color: var(--lab-accent, #2f6b64); z-index: 30; pointer-events: none; }
+.memory-materials { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+@media (max-width: 520px) {
+  .material-chip { max-width: 100%; }
+  .materials-list li { grid-template-columns: 38px minmax(0, 1fr); }
+  .materials-actions { grid-column: 2; }
+}
+/* In the Collective, the same controls sit quietly under the composer. */
+.collective-attach { display: flex; justify-content: flex-end; padding: 0 20px 8px; }
+.collective-attach button { background: none; border: 0; color: var(--studio-muted, #6b6b6b); font-size: 12px; cursor: pointer; padding: 4px 8px; }
+.collective-attach button:hover { color: var(--studio-ink, #2a2a2a); }
+.product-center .attach-tray { padding: 0 20px; max-width: none; }

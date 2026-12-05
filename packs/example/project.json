@@ -1,0 +1,11 @@
+{
+  "title": "Slugify",
+  "brief": "A tiny Python library with one function, slugify(text), that turns any title into a URL-safe slug, with unit tests and a README.",
+  "direction": "Small, plain and correct. Every claim in the README is backed by a test.",
+  "workspace": "~/verdell-example",
+  "systems": [
+    "lab",
+    "collective"
+  ],
+  "autonomy": "guided"
+}

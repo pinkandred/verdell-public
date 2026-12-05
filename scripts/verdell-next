@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Start Verdell Next if needed, then open the UI. Does not replace ~/.local/bin/verdell.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+export VERDELL_DATA_DIR="${VERDELL_DATA_DIR:-$HOME/.local/share/verdell-next/app}"
+BIND="${VERDELL_BIND:-127.0.0.1:17650}"
+URL="${VERDELL_URL:-http://${BIND}}"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/verdell-next"
+LOG="$STATE/serve.log"
+OPEN=1
+for arg in "$@"; do
+  case "$arg" in
+    --no-open) OPEN=0 ;;
+    --serve-only) OPEN=0 ;;
+  esac
+done
+
+up() { curl -fsS -o /dev/null --max-time 1 "$URL/health"; }
+
+start_server() {
+  mkdir -p "$STATE" "$VERDELL_DATA_DIR"
+  if [ ! -d "$ROOT/ui/dist" ]; then
+    (cd "$ROOT/ui" && npm install --no-fund --no-audit && npm run build)
+  fi
+  nohup "$ROOT/.venv/bin/python" -m verdell.cli serve \
+    --data-dir "$VERDELL_DATA_DIR" --bind "$BIND" >>"$LOG" 2>&1 &
+  disown || true
+}
+
+if ! up; then
+  start_server
+  for _ in $(seq 1 40); do
+    up && break
+    sleep 0.25
+  done
+  if ! up; then
+    echo "Verdell Next did not become ready at $URL" >&2
+    echo "See $LOG" >&2
+    exit 1
+  fi
+fi
+
+if [ "$OPEN" -eq 0 ]; then
+  exit 0
+fi
+
+if [ -x /usr/bin/chromium ]; then
+  exec /usr/bin/chromium --app="$URL"
+fi
+exec xdg-open "$URL"

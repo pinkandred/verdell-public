@@ -1,0 +1,420 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Verdell Design System — CSS Custom Properties & Token Sets
+   Stage 5: Theme Resolution (§21.6)
+   - warm (Verdell light default)
+   - warm-dark (Verdell dark variant)
+   - light-neutral (Standard light)
+   - dark-neutral (Standard dark)
+   ========================================================================== */
+
+:root,
+[data-theme="warm"],
+[data-theme="verdell-light"] {
+  color-scheme: light;
+
+  /* Chassis / Outer casing peach & blush family */
+  --vd-chassis: #E8BEAC;
+  --vd-chassis-rgb: 232, 190, 172;
+  --vd-chassis-light: #F0CBB9;
+  --vd-chassis-warm: #EABFA9;
+  --vd-chassis-deep: #DFB09B;
+  --vd-chassis-dark: #D5A18C;
+  --vd-chassis-border: #2C1810;
+  --vd-chassis-border-rgb: 44, 24, 16;
+
+  /* Primary Cream Working Surface */
+  --vd-cream: #F6EAE0;
+  --vd-cream-rgb: 246, 234, 224;
+  --vd-cream-light: #FAF2E9;
+  --vd-cream-surface: #F3E4D6;
+  --vd-cream-warm: #EFE0D0;
+  --vd-cream-border: #2C1810;
+  --vd-cream-grid: #F8EFE5;
+  --vd-cream-grid-line: rgba(54, 33, 24, 0.08);
+
+  /* Dark Chocolate linework, typography, structure */
+  --vd-chocolate: #2C1810;
+  --vd-chocolate-rgb: 44, 24, 16;
+  --vd-chocolate-light: #3F251A;
+  --vd-chocolate-dark: #1C0D07;
+  --vd-chocolate-border: #2C1810;
+  --vd-chocolate-muted: #5A3E31;
+  --vd-chocolate-faint: #856658;
+  --vd-chocolate-subtle: #A88B7D;
+
+  /* Dusty Coral accent & primary action buttons */
+  --vd-coral: #E2836E;
+  --vd-coral-rgb: 226, 131, 110;
+  --vd-coral-light: #EA927F;
+  --vd-coral-dark: #C86852;
+  --vd-coral-hover: #D47661;
+  --vd-coral-faint: rgba(226, 131, 110, 0.18);
+
+  /* Mustard / Gold for selection & current state */
+  --vd-mustard: #DFAB3E;
+  --vd-mustard-rgb: 223, 171, 62;
+  --vd-mustard-light: #E8BA55;
+  --vd-mustard-dark: #C89326;
+  --vd-mustard-hover: #D49D2F;
+  --vd-mustard-faint: rgba(223, 171, 62, 0.22);
+
+  /* Powder Blue for progress & informational accents */
+  --vd-powder: #8FAFC4;
+  --vd-powder-rgb: 143, 175, 196;
+  --vd-powder-light: #A5C2D5;
+  --vd-powder-dark: #7395AC;
+  --vd-powder-faint: rgba(143, 175, 196, 0.22);
+
+  /* Seafoam for completion, success, closed states */
+  --vd-seafoam: #76A99A;
+  --vd-seafoam-rgb: 118, 169, 154;
+  --vd-seafoam-light: #8EBEB0;
+  --vd-seafoam-dark: #5D9182;
+  --vd-seafoam-bg: #D2E7DF;
+  --vd-seafoam-faint: rgba(118, 169, 154, 0.22);
+
+  /* Muted Lavender secondary accent */
+  --vd-lavender: #C9BFDB;
+  --vd-lavender-rgb: 201, 191, 219;
+  --vd-lavender-light: #D9D1E7;
+  --vd-lavender-dark: #ADA0C3;
+  --vd-lavender-faint: rgba(201, 191, 219, 0.25);
+
+  /* Ink typography */
+  --vd-ink: #2C1810;
+  --vd-ink-rgb: 44, 24, 16;
+  --vd-ink-secondary: #4A3328;
+  --vd-ink-muted: #6E5245;
+  --vd-ink-faint: #96796C;
+  --vd-ink-border: rgba(44, 24, 16, 0.2);
+
+  --vd-body-bg: #1F100A;
+  --vd-grid-pattern: rgba(44, 24, 16, 0.055);
+  --vd-grid-pattern-fine: rgba(44, 24, 16, 0.04);
+}
+
+[data-theme="warm-dark"],
+[data-theme="verdell-dark"] {
+  color-scheme: dark;
+
+  --vd-chassis: #251814;
+  --vd-chassis-rgb: 37, 24, 20;
+  --vd-chassis-light: #32211C;
+  --vd-chassis-warm: #2C1D18;
+  --vd-chassis-deep: #201410;
+  --vd-chassis-dark: #1A100D;
+  --vd-chassis-border: #4A3228;
+  --vd-chassis-border-rgb: 74, 50, 40;
+
+  --vd-cream: #2E1E17;
+  --vd-cream-rgb: 46, 30, 23;
+  --vd-cream-light: #3A2820;
+  --vd-cream-surface: #261812;
+  --vd-cream-warm: #34221A;
+  --vd-cream-border: #4A3228;
+  --vd-cream-grid: #23150F;
+  --vd-cream-grid-line: rgba(246, 234, 224, 0.06);
+
+  --vd-chocolate: #F6EAE0;
+  --vd-chocolate-rgb: 246, 234, 224;
+  --vd-chocolate-light: #FAF2E9;
+  --vd-chocolate-dark: #FFFFFF;
+  --vd-chocolate-border: #4A3228;
+  --vd-chocolate-muted: #D5C3B5;
+  --vd-chocolate-faint: #A89384;
+  --vd-chocolate-subtle: #856658;
+
+  --vd-coral: #E2836E;
+  --vd-coral-rgb: 226, 131, 110;
+  --vd-coral-light: #EA927F;
+  --vd-coral-dark: #C86852;
+  --vd-coral-hover: #D47661;
+  --vd-coral-faint: rgba(226, 131, 110, 0.25);
+
+  --vd-mustard: #DFAB3E;
+  --vd-mustard-rgb: 223, 171, 62;
+  --vd-mustard-light: #E8BA55;
+  --vd-mustard-dark: #C89326;
+  --vd-mustard-hover: #D49D2F;
+  --vd-mustard-faint: rgba(223, 171, 62, 0.25);
+
+  --vd-powder: #8FAFC4;
+  --vd-powder-rgb: 143, 175, 196;
+  --vd-powder-light: #A5C2D5;
+  --vd-powder-dark: #7395AC;
+  --vd-powder-faint: rgba(143, 175, 196, 0.25);
+
+  --vd-seafoam: #76A99A;
+  --vd-seafoam-rgb: 118, 169, 154;
+  --vd-seafoam-light: #8EBEB0;
+  --vd-seafoam-dark: #5D9182;
+  --vd-seafoam-bg: #223730;
+  --vd-seafoam-faint: rgba(118, 169, 154, 0.25);
+
+  --vd-lavender: #C9BFDB;
+  --vd-lavender-rgb: 201, 191, 219;
+  --vd-lavender-light: #D9D1E7;
+  --vd-lavender-dark: #ADA0C3;
+  --vd-lavender-faint: rgba(201, 191, 219, 0.25);
+
+  --vd-ink: #F6EAE0;
+  --vd-ink-rgb: 246, 234, 224;
+  --vd-ink-secondary: #D5C3B5;
+  --vd-ink-muted: #A89384;
+  --vd-ink-faint: #7A6557;
+  --vd-ink-border: rgba(246, 234, 224, 0.2);
+
+  --vd-body-bg: #120A07;
+  --vd-grid-pattern: rgba(246, 234, 224, 0.045);
+  --vd-grid-pattern-fine: rgba(246, 234, 224, 0.03);
+}
+
+[data-theme="light-neutral"],
+[data-theme="standard-light"] {
+  color-scheme: light;
+
+  --vd-chassis: #E2E8F0;
+  --vd-chassis-rgb: 226, 232, 240;
+  --vd-chassis-light: #EDF2F7;
+  --vd-chassis-warm: #E2E8F0;
+  --vd-chassis-deep: #CBD5E1;
+  --vd-chassis-dark: #94A3B8;
+  --vd-chassis-border: #0F172A;
+  --vd-chassis-border-rgb: 15, 23, 42;
+
+  --vd-cream: #F8FAFC;
+  --vd-cream-rgb: 248, 250, 252;
+  --vd-cream-light: #FFFFFF;
+  --vd-cream-surface: #F1F5F9;
+  --vd-cream-warm: #E2E8F0;
+  --vd-cream-border: #CBD5E1;
+  --vd-cream-grid: #F8FAFC;
+  --vd-cream-grid-line: rgba(15, 23, 42, 0.06);
+
+  --vd-chocolate: #0F172A;
+  --vd-chocolate-rgb: 15, 23, 42;
+  --vd-chocolate-light: #1E293B;
+  --vd-chocolate-dark: #020617;
+  --vd-chocolate-border: #64748B;
+  --vd-chocolate-muted: #334155;
+  --vd-chocolate-faint: #64748B;
+  --vd-chocolate-subtle: #94A3B8;
+
+  --vd-coral: #2563EB;
+  --vd-coral-rgb: 37, 99, 235;
+  --vd-coral-light: #3B82F6;
+  --vd-coral-dark: #1D4ED8;
+  --vd-coral-hover: #1E40AF;
+  --vd-coral-faint: rgba(37, 99, 235, 0.15);
+
+  --vd-mustard: #D97706;
+  --vd-mustard-rgb: 217, 119, 6;
+  --vd-mustard-light: #F59E0B;
+  --vd-mustard-dark: #B45309;
+  --vd-mustard-hover: #92400E;
+  --vd-mustard-faint: rgba(217, 119, 6, 0.18);
+
+  --vd-powder: #0284C7;
+  --vd-powder-rgb: 2, 132, 199;
+  --vd-powder-light: #38BDF8;
+  --vd-powder-dark: #0369A1;
+  --vd-powder-faint: rgba(2, 132, 199, 0.18);
+
+  --vd-seafoam: #059669;
+  --vd-seafoam-rgb: 5, 150, 105;
+  --vd-seafoam-light: #10B981;
+  --vd-seafoam-dark: #047857;
+  --vd-seafoam-bg: #D1FAE5;
+  --vd-seafoam-faint: rgba(5, 150, 105, 0.18);
+
+  --vd-lavender: #6366F1;
+  --vd-lavender-rgb: 99, 102, 241;
+  --vd-lavender-light: #818CF8;
+  --vd-lavender-dark: #4F46E5;
+  --vd-lavender-faint: rgba(99, 102, 241, 0.18);
+
+  --vd-ink: #0F172A;
+  --vd-ink-rgb: 15, 23, 42;
+  --vd-ink-secondary: #334155;
+  --vd-ink-muted: #64748B;
+  --vd-ink-faint: #94A3B8;
+  --vd-ink-border: rgba(15, 23, 42, 0.18);
+
+  --vd-body-bg: #0F172A;
+  --vd-grid-pattern: rgba(15, 23, 42, 0.04);
+  --vd-grid-pattern-fine: rgba(15, 23, 42, 0.025);
+}
+
+[data-theme="dark-neutral"],
+[data-theme="standard-dark"] {
+  color-scheme: dark;
+
+  --vd-chassis: #0F172A;
+  --vd-chassis-rgb: 15, 23, 42;
+  --vd-chassis-light: #1E293B;
+  --vd-chassis-warm: #172554;
+  --vd-chassis-deep: #0B1120;
+  --vd-chassis-dark: #020617;
+  --vd-chassis-border: #334155;
+  --vd-chassis-border-rgb: 51, 65, 85;
+
+  --vd-cream: #1E293B;
+  --vd-cream-rgb: 30, 41, 59;
+  --vd-cream-light: #334155;
+  --vd-cream-surface: #151F30;
+  --vd-cream-warm: #1A2333;
+  --vd-cream-border: #334155;
+  --vd-cream-grid: #111827;
+  --vd-cream-grid-line: rgba(255, 255, 255, 0.05);
+
+  --vd-chocolate: #F8FAFC;
+  --vd-chocolate-rgb: 248, 250, 252;
+  --vd-chocolate-light: #FFFFFF;
+  --vd-chocolate-dark: #E2E8F0;
+  --vd-chocolate-border: #334155;
+  --vd-chocolate-muted: #CBD5E1;
+  --vd-chocolate-faint: #94A3B8;
+  --vd-chocolate-subtle: #64748B;
+
+  --vd-coral: #3B82F6;
+  --vd-coral-rgb: 59, 130, 246;
+  --vd-coral-light: #60A5FA;
+  --vd-coral-dark: #2563EB;
+  --vd-coral-hover: #1D4ED8;
+  --vd-coral-faint: rgba(59, 130, 246, 0.25);
+
+  --vd-mustard: #F59E0B;
+  --vd-mustard-rgb: 245, 158, 11;
+  --vd-mustard-light: #FBBF24;
+  --vd-mustard-dark: #D97706;
+  --vd-mustard-hover: #B45309;
+  --vd-mustard-faint: rgba(245, 158, 11, 0.25);
+
+  --vd-powder: #38BDF8;
+  --vd-powder-rgb: 56, 189, 248;
+  --vd-powder-light: #7DD3FC;
+  --vd-powder-dark: #0284C7;
+  --vd-powder-faint: rgba(56, 189, 248, 0.25);
+
+  --vd-seafoam: #10B981;
+  --vd-seafoam-rgb: 16, 185, 129;
+  --vd-seafoam-light: #34D399;
+  --vd-seafoam-dark: #059669;
+  --vd-seafoam-bg: #064E3B;
+  --vd-seafoam-faint: rgba(16, 185, 129, 0.25);
+
+  --vd-lavender: #818CF8;
+  --vd-lavender-rgb: 129, 140, 248;
+  --vd-lavender-light: #A5B4FC;
+  --vd-lavender-dark: #6366F1;
+  --vd-lavender-faint: rgba(129, 140, 248, 0.25);
+
+  --vd-ink: #F8FAFC;
+  --vd-ink-rgb: 248, 250, 252;
+  --vd-ink-secondary: #CBD5E1;
+  --vd-ink-muted: #94A3B8;
+  --vd-ink-faint: #64748B;
+  --vd-ink-border: rgba(255, 255, 255, 0.15);
+
+  --vd-body-bg: #030712;
+  --vd-grid-pattern: rgba(255, 255, 255, 0.04);
+  --vd-grid-pattern-fine: rgba(255, 255, 255, 0.025);
+}
+
+body {
+  margin: 0;
+  background-color: var(--vd-body-bg);
+  color: var(--vd-chocolate);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+/* Engineering graph paper millimeter grid texture */
+.bg-graph-grid {
+  background-color: var(--vd-cream-grid);
+  background-image: 
+    linear-gradient(to right, var(--vd-grid-pattern) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--vd-grid-pattern) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-graph-grid-fine {
+  background-image: 
+    linear-gradient(to right, var(--vd-grid-pattern-fine) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--vd-grid-pattern-fine) 1px, transparent 1px);
+  background-size: 11px 11px;
+}
+
+/* Tactile instrument panel borders & outlines */
+.instrument-panel {
+  background-color: var(--vd-cream);
+  border: 1.5px solid var(--vd-chocolate-border);
+  box-shadow: 0 1.5px 0 0 rgba(var(--vd-chocolate-rgb), 0.12);
+}
+
+.instrument-panel-inset {
+  background-color: var(--vd-cream);
+  border: 1.5px solid var(--vd-chocolate-border);
+  box-shadow: inset 0 1px 2px 0 rgba(var(--vd-chocolate-rgb), 0.08);
+}
+
+.instrument-card {
+  background-color: var(--vd-cream-light);
+  border: 1.5px solid var(--vd-chocolate-border);
+  box-shadow: 0 1px 0 0 rgba(var(--vd-chocolate-rgb), 0.08);
+}
+
+/* Custom smooth scrollbar for active workstation palette */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(var(--vd-chocolate-rgb), 0.22);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--vd-chocolate-rgb), 0.4);
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulseGlow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verdell</title>
+    <link id="verdell-favicon" rel="icon" type="image/svg+xml" href="/brand/verdell-symbol-light.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- §21.6: Blocking inline theme resolution before first paint to prevent flash of wrong theme -->
+    <script>
+      (function() {
+        var settings = null;
+        var localAppearance = null;
+        try {
+          localAppearance = localStorage.getItem('verdell-appearance');
+          settings = JSON.parse(localStorage.getItem('verdell_presentation_settings') || 'null');
+        } catch (e) { /* System still works when storage is blocked or malformed. */ }
+        var experience = settings && settings.experience === 'standard' ? 'standard' : 'verdell';
+        var appearance = /^(light|dark|system)$/.test(localAppearance || '')
+          ? localAppearance : (settings && settings.appearance) || 'system';
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = appearance === 'dark' || (appearance === 'system' && prefersDark);
+        var theme = experience === 'verdell'
+          ? (isDark ? 'warm-dark' : 'warm') : (isDark ? 'dark-neutral' : 'light-neutral');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-experience', experience);
+        document.documentElement.setAttribute('data-appearance', isDark ? 'dark' : 'light');
+        document.documentElement.classList.toggle('dark', isDark);
+        document.getElementById('verdell-favicon').setAttribute('href', '/brand/verdell-symbol-' + (isDark ? 'dark' : 'light') + '.svg');
+      })();
+    </script>
+  </head>
+  <body class="bg-verdell-body text-verdell-chocolate antialiased select-none overflow-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
