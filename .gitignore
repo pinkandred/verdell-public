@@ -34,3 +34,6 @@ docs/design-review/
 .vscode/
 .DS_Store
 *.swp
+
+# Installer: the pinned Hermes Agent checkout (scripts/install.sh)
+.deps/
