@@ -2,7 +2,8 @@
 
 A small, neutral project that shows the whole loop: Verdell plans a job, two agent members do the work through the
 coding agents you are signed in to, an independent validator checks the files, Verdell grades the real deliverables,
-and you make the final call.
+and you make the final call. A third member, Juno Reyes on Grok, is optional: it joins only if you are signed in
+to Grok (see Routes in the top-level README).
 
 ```bash
 mkdir -p ~/verdell-example && git -C ~/verdell-example init

@@ -63,7 +63,9 @@ def apply_pack(app, folder: Path) -> dict:
         lessons = grading.import_lessons(app, project.id, text)
         references = grading.register_references(app, project.id, folder / "references", text)
 
-    members = apply_roster(app, project.id, folder / "members.json") if (folder / "members.json").is_file() else {}
+    skipped: dict[str, str] = {}
+    members = apply_roster(app, project.id, folder / "members.json", skipped) \
+        if (folder / "members.json").is_file() else {}
 
     known = {e.title for e in app.canon.list(project.id, status=None)}
     added = []
@@ -79,7 +81,7 @@ def apply_pack(app, folder: Path) -> dict:
                                  title=f"Make Canon: {entry.title}", dedupe_key=f"canon:{entry.id}",
                                  payload={"canon_id": entry.id})
     return {"project_id": project.id, "title": project.title, "workspace": str(project.workspace),
-            "members": sorted(members), "canon_proposed": added, "lessons": lessons, "references": references}
+            "members": sorted(members), "members_skipped": skipped, "canon_proposed": added, "lessons": lessons, "references": references}
 
 
 def install_job(app, project_id: str, path: Path) -> dict:
