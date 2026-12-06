@@ -1,17 +1,25 @@
 # Verdell
 
-Verdell is an orchestrator for AI agent work. It plans a job, delegates the pieces to several coding agents, and sets
-acceptance criteria before any work starts. It then reviews the real deliverables and evidence (files, test output,
-captures), not the agents' own reports. It grades, sends revisions, and leaves the final call to a human.
+Coding agents grade their own work: a run ends with the agent's report that it is done, and that report is usually
+all you get. Verdell checks the real deliverables instead (files, test output, captures), and leaves the final call to
+a human.
+
+**Status:** Early. Used daily to run a large private creative project.
+
+![Verdell's Workshop: the example job's pieces on the left, four decisions waiting in Needs You on the right](docs/img/workshop-needs-you.png)
+
+*The example project in the Workshop. The job's pieces wait for their START; Canon and the START wait in Needs You.*
+
+Verdell is an orchestrator for AI agent work. It plans a job, delegates the pieces to several agents, and sets
+acceptance criteria before any work starts. It then reviews the deliverables and evidence, not the agents' own
+reports. It grades, sends revisions, and asks you before anything is final.
 
 ## How it fits together
 
 - **Verdell** plans. It turns an intent into a job: a set of pieces, each with an owner, dependencies and the criteria
   the result is graded against. It also writes the grade and keeps the project's memory of what worked.
 - **Members** do the work. A member is a named agent with an identity, a set of capabilities (read, write, run
-  commands, research, and so on) and a route: the program and model it works through. A route can be a command line
-  coding agent you are already signed in to (`claude`, `codex`, `agy`) or an API model through
-  [Hermes Agent](https://github.com/NousResearch/hermes-agent), which Verdell uses unmodified as its runtime.
+  commands, research, and so on) and a route: the program and model it works through. See [Routes](#routes).
 - **The validator** is a member with read-only access and one job: open the deliverables and check each criterion,
   answering PASS, FAIL or CANNOT CHECK with evidence. It never grades and never decides.
 - **The review loop.** When a piece is delivered, the validator checks it, then Verdell grades the artifacts against
@@ -21,41 +29,40 @@ captures), not the agents' own reports. It grades, sends revisions, and leaves t
 - **You stay in charge.** Every Canon entry is only proposed until you accept it. Under Guided autonomy no job starts
   without your START. Decisions, approvals and anything that spends money wait in **Needs You**.
 
-Everything runs locally: one Python server (`verdell serve`) with a SQLite store and a browser UI.
+Everything runs locally: one Python server (`verdell serve`) with a SQLite store and a browser UI. Verdell uses
+[Hermes Agent](https://github.com/NousResearch/hermes-agent), unmodified, as its runtime.
 
 Needle is a private add-on and not included. Verdell installs and runs without it: when Needle is not installed,
 Verdell logs one line and ranks project and member context with its own built-in keyword matcher.
 
 ## Quick start
 
-Requirements: Linux or macOS, Python 3.14, [uv](https://docs.astral.sh/uv/), git, Node.js 18 or later (for the UI),
-and at least one coding agent command line program you are signed in to (`claude`, `codex` or `agy`).
+Requirements: Linux or macOS, [uv](https://docs.astral.sh/uv/), git, Node.js 18 or later (for the UI), and at least
+one route a member can work through (see [Routes](#routes)). uv fetches Python 3.14 if you do not have it.
 
 ```bash
 git clone https://github.com/pinkandred/verdell-public.git verdell
-git clone --branch v0.23.5 --depth 1 https://github.com/NousResearch/hermes-agent.git
 cd verdell
-
-# Python environment. Hermes's lock is applied as overrides, the way its own `uv sync` applies it.
-uv venv --python 3.14 .venv
-(cd ../hermes-agent && uv export --frozen --no-hashes --no-emit-project --format requirements-txt) \
-  | grep -vE '^\s*(-e|#|$)' > /tmp/hermes-lock.txt
-uv pip install --python .venv/bin/python --overrides /tmp/hermes-lock.txt -e ../hermes-agent -e '.[dev]'
-
-# The UI
-(cd ui && npm ci && npm run build)
-
-# Run it
+scripts/install.sh
 .venv/bin/verdell serve
 ```
 
-Open <http://127.0.0.1:17650>. Data is kept in `~/.local/share/verdell-next/app` (set `VERDELL_DATA_DIR` or pass
-`--data-dir` to change it).
+Open <http://127.0.0.1:17650>.
+
+`scripts/install.sh` clones the pinned Hermes Agent release into `.deps/hermes-agent`, builds the Python environment
+in `.venv`, and builds the UI. It is safe to run again: it only does what is missing or out of date, and it stops
+with a plain message when something is wrong. Set `VERDELL_HERMES_DIR` to use a Hermes checkout you already have (it
+must be at the pinned release), or `VERDELL_SKIP_UI=1` to skip the UI.
+
+Data is kept in `~/.local/share/verdell/app` (set `VERDELL_DATA_DIR` or pass `--data-dir` to change it). Data from
+an older build in `~/.local/share/verdell-next` is moved there once, on first start, and a link is left at the old
+place.
 
 ### Try the example project
 
 `packs/example` is a small job: write a `slugify()` function with unit tests, then a README for it. Two members do
-the pieces, a validator checks them, and Verdell grades the result.
+the pieces, a validator checks them, and Verdell grades the result. A third member, on Grok, joins if you are signed
+in to Grok.
 
 ```bash
 mkdir -p ~/verdell-example && git -C ~/verdell-example init
@@ -66,11 +73,33 @@ Then open the UI. The project **Slugify** has three proposed Canon entries and o
 the Canon you agree with, press START, and follow the pieces in the Workshop. Edit `packs/example/members.json` first
 if you want different programs or models for the members.
 
+### Manual install
+
+What `scripts/install.sh` does, step by step:
+
+```bash
+git clone https://github.com/pinkandred/verdell-public.git verdell
+git clone --branch v0.23.5 --depth 1 https://github.com/NousResearch/hermes-agent.git verdell/.deps/hermes-agent
+cd verdell
+
+# Python environment. Hermes's lock is applied as overrides, the way its own `uv sync` applies it.
+uv venv --python 3.14 .venv
+(cd .deps/hermes-agent && uv export --frozen --no-hashes --no-emit-project --format requirements-txt) \
+  | grep -vE '^\s*(-e|#|$)' > /tmp/hermes-lock.txt
+uv pip install --python .venv/bin/python --overrides /tmp/hermes-lock.txt -e .deps/hermes-agent -e '.[dev]'
+
+# The UI
+(cd ui && npm ci && npm run build)
+
+# Run it
+.venv/bin/verdell serve
+```
+
 ### API keys
 
-Members that work through a signed-in command line program need no key. For API routes, put keys in the
-environment or in `~/.config/verdell/secrets.env` (mode 0600). `.env.example` lists the names Verdell reads. Verdell
-never stores a key in its database and never passes one to a command line program.
+Members that work through a signed-in command line program, or a Grok sign-in, need no key. For API routes, put
+keys in the environment or in `~/.config/verdell/secrets.env` (mode 0600). `.env.example` lists the names Verdell
+reads. Verdell never stores a key in its database and never passes one to a command line program.
 
 ### Tests
 
@@ -82,6 +111,32 @@ scripts/run_tests.sh            # architecture, unit, compat, integration, proof
 `scripts/run_tests.sh` runs each group in its own memory-capped process with a throwaway home folder, so no real
 credentials are visible to the tests. It uses `systemd-run --user`; elsewhere, run
 `.venv/bin/python -m pytest tests/<group>` directly.
+
+## Routes
+
+A route is how a member reaches its model. Every route holds the member to its grant (see `capabilities` below).
+
+| Route | In `members.json` | Sign-in | How the grant is held |
+|---|---|---|---|
+| Claude Code | `{"program": "claude", "model": "claude-sonnet-5-5"}` | `claude` signed in | tool list and a pre-tool hook |
+| Codex | `{"program": "codex", "model": "gpt-6.2-sol"}` | `codex` signed in | sandbox mode |
+| Antigravity (Gemini) | `{"program": "agy", "model": "<model>"}` | `agy` signed in | tool list and a pre-tool hook |
+| Grok | `{"account": "xai-oauth", "model": "grok-4.7"}` | Grok subscription, through Hermes | Hermes is given only the granted tools; a pre-tool hook keeps them in the workspace |
+| Any API model | `{"account": "<account>", "model": "<model>"}` | API key (`xai`, `anthropic`, `openrouter`, ...) | as for Grok |
+
+For a command line route, Verdell finds the binary on `PATH` (override with `VERDELL_CLI_CLAUDE`, `VERDELL_CLI_CODEX`,
+`VERDELL_CLI_AGY`).
+
+**Grok.** Grok was one of Verdell's earliest crew members and runs through Hermes on a Grok (SuperGrok) sign-in,
+with no API key. Sign in once, into Verdell's own Hermes home:
+
+```bash
+HERMES_HOME=~/.local/share/verdell/app/hermes .venv/bin/hermes auth add xai-oauth
+```
+
+Settings shows the account as **Grok**; once signed in, members can use it and you can ask for it by name in
+conversation ("have Grok look at this"). With an xAI API key instead, set `XAI_API_KEY` and use the `xai` account.
+In the example pack, the Grok member (Juno Reyes, a test engineer) is optional and the validator stays on Claude.
 
 ## Adding an agent member
 
@@ -108,12 +163,12 @@ new members, rewrites changed ones, and leaves everything else alone.
 }
 ```
 
-- `route.program` is `claude`, `codex` or `agy` for a signed-in command line program. Verdell finds the binary on
-  `PATH` (override with `VERDELL_CLI_CLAUDE`, `VERDELL_CLI_CODEX`, `VERDELL_CLI_AGY`).
-- `capabilities` are what the member may do. The full list is `Capability` in `src/verdell/collective.py`. A grant
-  is enforced per program: tool lists and a pre-tool hook for `claude` and `agy`, the sandbox mode for `codex`.
+- `route` is one of the forms in [Routes](#routes).
+- `capabilities` are what the member may do. The full list is `Capability` in `src/verdell/collective.py`.
 - `triggers` and `rubric` decide which work suits the member and what its work is always checked for.
 - Set `"validator": true` on exactly one read-only member to make it the project's independent validator.
+- Set `"optional": true` for a member that should join only where its route can run (signed in, program installed).
+  Applying the pack names any member it left out, with the reason; apply again after signing in to add it.
 - Optionally, `craft` backs the member with a specialist handbook and checks (`src/verdell/crafts/`).
 
 To add a new command line program as a route, add its adapter in `src/verdell/runtime/cli_adapters.py` and its
