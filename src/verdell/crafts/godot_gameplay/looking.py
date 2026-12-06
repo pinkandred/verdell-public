@@ -208,7 +208,7 @@ def collision_agreement(shot_path: str | Path, telemetry: dict, *, camera: list 
             hints.append(f"{row['body']}: the painted edge sits {row['median_offset_px']:+.0f} px from its collision top")
     for row in void_rows:
         if row["columns_that_look_like_a_surface"] > 0.25:
-            hints.append(f"the void between {' and '.join(row['between'])} (x {row['x'][0]:.0f}–{row['x'][1]:.0f}) looks "
+            hints.append(f"the gap between {' and '.join(row['between'])} (x {row['x'][0]:.0f}–{row['x'][1]:.0f}) looks "
                          f"like a surface across {row['columns_that_look_like_a_surface']:.0%} of it"
                          + (f", from x {row['looks_solid_from_x']:.0f} to {row['looks_solid_to_x']:.0f}"
                             if row["looks_solid_from_x"] is not None else "")

@@ -104,8 +104,8 @@ var bridge_state := "dormant"
 var hold := 0.0
 
 func _ready() -> void:
-	_ground(Rect2(0, 500, 400, 40), "Near")
-	_ground(Rect2(560, 500, 400, 40), "Far")
+	_ground(Rect2(0, 500, 400, 40), "near")
+	_ground(Rect2(560, 500, 400, 40), "far")
 	bridge = _ground(Rect2(400, 500, 160, 40), "Bridge")
 	bridge.collision_layer = 0
 	player = Player.new()

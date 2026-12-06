@@ -298,10 +298,10 @@ def test_analysis_counts_flicker_falls_unsafe_surfaces_reset_and_framing():
     events = [
         {"t": 0.0, "type": "camera", "rect": [0, 0, 1152, 648]},
         {"t": 1.0, "type": "leave_ground", "position": [728, 502.5]},
-        {"t": 1.0167, "type": "land", "position": [729, 504], "on": "Far"},
+        {"t": 1.0167, "type": "land", "position": [729, 504], "on": "far"},
         {"t": 2.0, "type": "leave_ground", "position": [566, 504]},
         {"t": 3.2, "type": "teleport", "from": [700, 1520], "to": [270, 489]},
-        {"t": 3.35, "type": "land", "position": [270, 504], "on": "Near"},
+        {"t": 3.35, "type": "land", "position": [270, 504], "on": "near"},
         {"t": 4.0, "type": "watch", "label": "bridge_state", "from": "dormant", "to": "winding"},
         {"t": 4.5, "type": "surface_on", "body": "Bridge"},
         {"t": 4.5, "type": "unsafe_surface_on_inside_player", "body": "Bridge", "depth": 12.0, "position": [600, 520]},
@@ -378,15 +378,15 @@ def _collision(*bodies) -> dict:
 
 
 def test_surfaces_and_voids_follow_the_collision_state_at_that_moment():
-    inventory = _collision(("Near", [0, 500, 400, 40], True), ("Bridge", [400, 500, 160, 40], False),
-                           ("Far", [560, 500, 400, 40], True))
+    inventory = _collision(("near", [0, 500, 400, 40], True), ("Bridge", [400, 500, 160, 40], False),
+                           ("far", [560, 500, 400, 40], True))
     telemetry = {"inventory": inventory, "events": [{"t": 1.0, "type": "surface_on", "body": "Bridge"}]}
     surfaces, voids = looking.surfaces_and_voids(inventory, active=looking.active_at(telemetry, 0.5))
-    assert [s["body"] for s in surfaces] == ["Near", "Far"]
-    assert voids[0]["x0"] == 400 and voids[0]["x1"] == 560 and voids[0]["between"] == ["Near", "Far"]
+    assert [s["body"] for s in surfaces] == ["near", "far"]
+    assert voids[0]["x0"] == 400 and voids[0]["x1"] == 560 and voids[0]["between"] == ["near", "far"]
     # Once the bridge is solid there is no void left.
     surfaces, voids = looking.surfaces_and_voids(inventory, active=looking.active_at(telemetry, 1.5))
-    assert [s["body"] for s in surfaces] == ["Near", "Bridge", "Far"] and voids == []
+    assert [s["body"] for s in surfaces] == ["near", "Bridge", "far"] and voids == []
 
 
 def _frame(path, *, ground_from=0, ground_to=960, top=500):
@@ -399,14 +399,14 @@ def _frame(path, *, ground_from=0, ground_to=960, top=500):
 
 
 def test_the_picture_is_measured_against_the_collision_as_a_hint(tmp_path):
-    inventory = _collision(("Near", [0, 500, 400, 40], True), ("Far", [560, 500, 400, 40], True))
+    inventory = _collision(("near", [0, 500, 400, 40], True), ("far", [560, 500, 400, 40], True))
     telemetry = {"inventory": inventory, "events": [{"t": 0.5, "type": "shot", "name": "f", "path": str(tmp_path / "f.png"),
                                                      "camera": [0, 0, 960, 540]}]}
     honest = _frame(tmp_path / "f.png", ground_from=0, ground_to=400)
     _frame(tmp_path / "far.png", ground_from=560, ground_to=960)  # the far shelf drawn separately, same frame in the test
     measured = looking.collision_agreement(honest, telemetry)
     assert measured["measured"] and measured["at"] == 0.5
-    near = next(s for s in measured["surfaces"] if s["body"] == "Near")
+    near = next(s for s in measured["surfaces"] if s["body"] == "near")
     assert near["columns_with_a_visible_edge"] > 0.9 and abs(near["median_offset_px"]) <= 2
     assert measured["voids"][0]["columns_that_look_like_a_surface"] == 0
     assert not any("promising ground" in hint for hint in measured["hints"])
