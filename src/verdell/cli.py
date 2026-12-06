@@ -21,8 +21,29 @@ from pathlib import Path
 
 from .executions import Author, DirectionKind, ExecutionState
 
-DEFAULT_DATA_DIR = Path(os.environ.get("VERDELL_DATA_DIR", Path.home() / ".local/share/verdell-next/proof"))
-APP_DATA_DIR = Path(os.environ.get("VERDELL_DATA_DIR", Path.home() / ".local/share/verdell-next/app"))
+DATA_ROOT = Path.home() / ".local/share/verdell"
+#: Where data was kept before the folder was renamed; moved once by ``migrate_data_dir``.
+OLD_DATA_ROOT = Path.home() / ".local/share/verdell-next"
+DEFAULT_DATA_DIR = Path(os.environ.get("VERDELL_DATA_DIR", DATA_ROOT / "proof"))
+APP_DATA_DIR = Path(os.environ.get("VERDELL_DATA_DIR", DATA_ROOT / "app"))
+
+
+def migrate_data_dir(data_dir: Path, *, new_root: Path = DATA_ROOT, old_root: Path = OLD_DATA_ROOT) -> Path | None:
+    """Move a default data folder from its old place (``verdell-next``) to its new one (``verdell``), once.
+
+    Only a default folder moves, and only when the old one exists and the new one does not. A link is left at the
+    old place so an older build still finds its data. Returns the folder it moved from, or None."""
+    data_dir = Path(data_dir)
+    if data_dir.parent != new_root:
+        return None
+    old = old_root / data_dir.name
+    if data_dir.exists() or data_dir.is_symlink() or old.is_symlink() or not old.is_dir():
+        return None
+    new_root.mkdir(parents=True, exist_ok=True)
+    old.rename(data_dir)
+    old.symlink_to(data_dir, target_is_directory=True)
+    print(f"verdell: moved data from {old} to {data_dir} (a link is left at the old place)", file=sys.stderr)
+    return old
 
 
 def _emit(tag: str, payload) -> None:
@@ -285,6 +306,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if getattr(args, "data_dir", None):
+        migrate_data_dir(Path(args.data_dir))
     return args.func(args)
 
 

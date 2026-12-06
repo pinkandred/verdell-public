@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
-export VERDELL_DATA_DIR="${VERDELL_DATA_DIR:-$HOME/.local/share/verdell-next/app}"
+export VERDELL_DATA_DIR="${VERDELL_DATA_DIR:-$HOME/.local/share/verdell/app}"
 BIND="${VERDELL_BIND:-127.0.0.1:17650}"
 URL="${VERDELL_URL:-http://${BIND}}"
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/verdell-next"
@@ -19,7 +19,7 @@ done
 up() { curl -fsS -o /dev/null --max-time 1 "$URL/health"; }
 
 start_server() {
-  mkdir -p "$STATE" "$VERDELL_DATA_DIR"
+  mkdir -p "$STATE"
   if [ ! -d "$ROOT/ui/dist" ]; then
     (cd "$ROOT/ui" && npm install --no-fund --no-audit && npm run build)
   fi

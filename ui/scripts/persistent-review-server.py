@@ -10,7 +10,7 @@ from verdell.app import VerdellApp
 from verdell.application.http import build_app
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--source', type=Path, default=Path.home() / '.local/share/verdell-next/app')
+parser.add_argument('--source', type=Path, default=Path.home() / '.local/share/verdell/app')
 args = parser.parse_args()
 target = Path(tempfile.mkdtemp(prefix='verdell-ui-review-'))
 source = sqlite3.connect(f'file:{args.source}/verdell.db?mode=ro', uri=True)
