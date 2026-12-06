@@ -49,7 +49,7 @@ if [ -e "$HERMES_DIR" ] && [ ! -d "$HERMES_DIR/.git" ]; then
 fi
 if [ ! -d "$HERMES_DIR/.git" ]; then
   mkdir -p "$(dirname "$HERMES_DIR")"
-  git clone --quiet --branch "$HERMES_TAG" --depth 1 "$HERMES_REPO" "$HERMES_DIR" \
+  git -c advice.detachedHead=false clone --quiet --branch "$HERMES_TAG" --depth 1 "$HERMES_REPO" "$HERMES_DIR" \
     || fail "Could not clone $HERMES_REPO." "Check your network connection, then run this again."
 fi
 have="$(git -C "$HERMES_DIR" rev-parse HEAD)"
