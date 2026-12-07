@@ -10,6 +10,14 @@ a human.
 
 *The example project in the Workshop. The job's pieces wait for their START; Canon and the START wait in Needs You.*
 
+![The example project's Collective: Ada Park, Python engineer; Rowan Hale, technical writer; Milo, validator](docs/img/collective-crew.png)
+
+*The example project's Collective: two members do the pieces, and a validator grades them against the Canon.*
+
+![A proposed Canon entry opened in Needs You, stating exactly what a slug is](docs/img/workshop-canon-review.png)
+
+*A proposed Canon entry, opened for review. Nothing becomes Canon until you accept it.*
+
 Verdell is an orchestrator for AI agent work. It plans a job, delegates the pieces to several agents, and sets
 acceptance criteria before any work starts. It then reviews the deliverables and evidence, not the agents' own
 reports. It grades, sends revisions, and asks you before anything is final.
